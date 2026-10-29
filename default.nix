@@ -8,6 +8,7 @@ let
     numpy
     matplotlib
     requests
+    openpyxl
   ]);
 in
 pkgs.mkShell {
