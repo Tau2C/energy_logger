@@ -16,15 +16,15 @@
 
 Celem projektu jest stworzenie desktopowej aplikacji okienkowej w języku Python (PyQt6) do monitorowania, bilansowania i analizy przepływów energii w prosumenckiej instalacji fotowoltaicznej (PV).
 
-Aplikacja łączy rzeczywiste pomiary z trójfazowego licznika dwukierunkowego F&F FOX, dane produkcyjne falownika SolarmanPV oraz publiczne rynkowe ceny energii elektrycznej (RCE) publikowane przez Polskie Sieci Elektroenergetyczne (PSE) [1]. Narzędzie oblicza bilans energetyczny, wskaźniki autokonsumpcji i samowystarczalności oraz szacuje wynik finansowy według aktualnych stawek rynkowych.
+Aplikacja łączy rzeczywiste pomiary z trójfazowego licznika dwukierunkowego F&F FOX, dane produkcyjne falownika SolarmanPV oraz publiczne rynkowe ceny energii elektrycznej (RCE) publikowane przez Polskie Sieci Elektroenergetyczne (PSE) @pse. Narzędzie oblicza bilans energetyczny, wskaźniki autokonsumpcji i samowystarczalności oraz szacuje wynik finansowy według aktualnych stawek rynkowych.
 
 = Dane
 
 Projekt integruje trzy źródła szeregów czasowych sprowadzone do wspólnej siatki 15-minutowej:
 
-- *Licznik dwukierunkowy F&F FOX* — skumulowana energia pobrana (import) i oddana (export), moc czynna oraz napięcia faz L1–L3. Historia od grudnia 2023 roku pochodzi z eksportów CSV licznika, a bieżące pomiary (ostatnie 48 godzin) aplikacja pobiera z publicznego serwera telemetrii MQTT -> HTTP JSON (`api.tau2c.top`) [2].
+- *Licznik dwukierunkowy F&F FOX* — skumulowana energia pobrana (import) i oddana (export), moc czynna oraz napięcia faz L1–L3. Historia od grudnia 2023 roku pochodzi z eksportów CSV licznika, a bieżące pomiary (ostatnie 48 godzin) aplikacja pobiera z publicznego serwera telemetrii MQTT -> HTTP JSON (`api.tau2c.top`) @tau2c.
 - *Falownik SolarmanPV* — raporty produkcji PV (pliki XLSX i CSV z portalu SolarmanPV) z mocą generacji i wyliczoną energią przyrostową.
-- *Publiczne API PSE (`rce-pln`)* — oficjalne 15-minutowe rynkowe ceny energii elektrycznej (RCE) w zł/MWh oraz wyliczane na ich podstawie stawki dzienne (RCE-d) i miesięczne (RCEm) [1].
+- *Publiczne API PSE (`rce-pln`)* — oficjalne 15-minutowe rynkowe ceny energii elektrycznej (RCE) w zł/MWh oraz wyliczane na ich podstawie stawki dzienne (RCE-d) i miesięczne (RCEm) @pse.
 
 Na dzień 09.12.2026 baza danych SQLite (`energy_data.db`) zawiera ponad 496 tysięcy rekordów w czterech głównych tabelach analitycznych. Wszystkie tabele używają kolumny `timestamp` jako klucza głównego (`PRIMARY KEY`), co gwarantuje brak duplikatów przy wielokrotnym imporcie i synchronizacji (`INSERT OR REPLACE`).
 
@@ -119,7 +119,7 @@ python3 main.py
     [Python 3.14], [główny język implementacji projektu],
     [PyQt6], [natywny interfejs desktopowy (GUI), wątki `QThread`, menu i tabele],
     [pandas / NumPy], [przetwarzanie szeregów czasowych, resampling 15-min i bilansowanie],
-    [Matplotlib], [wykresy osadzone w GUI (`FigureCanvasQTAgg`) z dynamiczną legendą],
+    [Matplotlib], [wykresy osadzone w GUI (`FigureCanvasQTAgg`) z dynamiczną legendą @matplotlib],
     [SQLite], [lokalna relacyjna baza danych (`energy_data.db`) z zapisem przyrostowym],
     [requests], [komunikacja HTTP z API PSE, serwerem `api.tau2c.top` i licznikiem F&F],
     [openpyxl], [odczyt raportów produkcyjnych Excel (.xlsx) z falownika SolarmanPV],
@@ -142,8 +142,4 @@ Poprawność przetwarzania danych weryfikuje zestaw 8 testów jednostkowych w `t
 
 Kod źródłowy projektu oraz plik konfiguracyjny środowiska Nix są dostępne w repozytorium GitHub: #link("https://github.com/Tau2C/energy_logger")[https://github.com/Tau2C/energy_logger].
 
-= Literatura
-
-+ API Polskich Sieci Elektroenergetycznych (Rynkowa Cena Energii Elektrycznej — `rce-pln`), #link("https://api.raporty.pse.pl/")[https://api.raporty.pse.pl/]. Dostęp: 09.12.2026.
-+ Serwer telemetrii licznika energii (MQTT -> HTTP JSON), #link("https://api.tau2c.top/api/series?project=power")[https://api.tau2c.top/api/series?project=power]. Dostęp: 09.12.2026.
-+ Dokumentacja biblioteki PyQt6 oraz Matplotlib Qt Backend (`FigureCanvasQTAgg`), #link("https://matplotlib.org/")[https://matplotlib.org/]. Dostęp: 09.12.2026.
+#bibliography("bibliografia.bib", title: "Literatura", style: "ieee")
