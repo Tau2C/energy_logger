@@ -3,3 +3,15 @@ __pycache__/
 *$py.class
 cache_pse/
 .direnv/
+$HOME/
+FF/
+data_solarman/
+*.db
+*.pdf
+exported_*.csv
+energy_log.csv
+sample_history.csv
+device_recent.csv
+solarman_*.xlsx
+analiza_*.csv
+analiza_energii.png
