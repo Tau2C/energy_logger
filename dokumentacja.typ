@@ -138,6 +138,10 @@ Poprawność przetwarzania danych weryfikuje zestaw 8 testów jednostkowych w `t
 - parsowanie odpowiedzi JSON z `api.tau2c.top`, tryb przyrostowy `since` (zachowanie stanu przy `reset=False`),
 - operacje zapisu przyrostowego (`upsert_meter_df`, `upsert_pv_df`, `upsert_pse_dict`) w bazie SQLite.
 
+= Kod źródłowy
+
+Kod źródłowy projektu oraz plik konfiguracyjny środowiska Nix są dostępne w repozytorium GitHub: #link("https://github.com/Tau2C/energy_logger")[https://github.com/Tau2C/energy_logger].
+
 = Literatura
 
 + API Polskich Sieci Elektroenergetycznych (Rynkowa Cena Energii Elektrycznej — `rce-pln`), #link("https://api.raporty.pse.pl/")[https://api.raporty.pse.pl/]. Dostęp: 09.12.2026.

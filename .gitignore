@@ -8,6 +8,7 @@ FF/
 data_solarman/
 *.db
 *.pdf
+!dokumentacja.pdf
 exported_*.csv
 energy_log.csv
 sample_history.csv
